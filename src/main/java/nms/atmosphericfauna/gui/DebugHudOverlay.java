@@ -21,9 +21,12 @@ public class DebugHudOverlay {
     public static void register() {
     //? if <=1.21.5 {
     // HudRenderCallback.EVENT.register((guiGraphics, tickCounter) -> {
-    //?} else {
+    //?} else if <=26.3 {
         HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(AtmosphericFauna.MOD_ID, "debug_hud"),
                 (guiGraphics, tickCounter) -> {
+    //?} else {
+    //     HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(AtmosphericFauna.MOD_ID, "debug_hud"),
+    //             guiGraphics -> {
     //?}
                     if (!showDebug)
                         return;

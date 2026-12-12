@@ -1,3 +1,4 @@
+- Added support for Minecraft 26.4
 - Reworked Crow textures (might still be edited in the future)
 - Added ability for birds to hop on the ground
   - Birds will occasionally hop on the ground when they are perching

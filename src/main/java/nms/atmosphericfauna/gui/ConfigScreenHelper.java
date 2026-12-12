@@ -45,7 +45,7 @@ public class ConfigScreenHelper {
             //             Component.translatable("text.atmosphericfauna.cloth_missing"), this.width / 2,
             //             this.height / 2 - 15, 0xFFFFFFFF);
             // }
-            //?} else {
+            //?} else if <=26.3 {
             @Override
             public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
                 super.extractRenderState(guiGraphics, mouseX, mouseY, delta);
@@ -53,6 +53,14 @@ public class ConfigScreenHelper {
                         Component.translatable("text.atmosphericfauna.cloth_missing"), this.width / 2,
                         this.height / 2 - 15, 0xFFFFFFFF);
             }
+            //?} else {
+            // @Override
+            // public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+            //     super.extractRenderState(guiGraphics);
+            //     guiGraphics.centeredText(this.font,
+            //             Component.translatable("text.atmosphericfauna.cloth_missing"), this.width / 2,
+            //             this.height / 2 - 15, 0xFFFFFFFF);
+            // }
             //?}
         };
     }

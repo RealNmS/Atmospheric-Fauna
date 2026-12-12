@@ -6,7 +6,7 @@ mod.group = "nms.atmosphericfauna"
 mod.version = "0.6.2"
 
 deps.fabric_loader = "0.18.2"
-loomx.loom_version = "1.18-SNAPSHOT"
+loomx.loom_version = "1.19-SNAPSHOT"
 
 ["1.20.1"]
 mod.mc_compat = ">=1.20 <=1.20.1"
@@ -119,3 +119,11 @@ mod.mc_releases = ["26.3"]
 deps.fabric_api = "0.165.0+26.3"
 deps.modmenu = "21.0.0"
 deps.cloth_config = "26.3.159"
+
+["26.4"]
+mod.mc_compat = "~26.4"
+mod.mc_releases = ["26.4"]
+
+deps.fabric_api = "0.169.3+26.4"
+deps.modmenu = "22.0.0-rc.1"
+deps.cloth_config = "26.4.162"

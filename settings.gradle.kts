@@ -37,6 +37,7 @@ stonecutter {
         version("26.1.x", "26.1")
         version("26.2", "26.2")
         version("26.3", "26.3")
+        version("26.4", "26.4")
         vcsVersion = "26.1.x"
     }
 }

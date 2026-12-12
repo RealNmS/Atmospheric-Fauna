@@ -20,8 +20,10 @@ public class SpyglassHudOverlay {
     public static void register() {
         //? if <=1.21.5 {
         // HudRenderCallback.EVENT.register((graphics, tickDelta) -> {
-        //?} else {
+        //?} else if <=26.3 {
         HudElementRegistry.addLast(AtmosphericFauna.id("spyglass_hud"), (graphics, tickDelta) -> {
+        //?} else {
+        // HudElementRegistry.addLast(AtmosphericFauna.id("spyglass_hud"), graphics -> {
         //?}
                     if (!enableSpyglassInteraction)
                         return;
@@ -88,10 +90,14 @@ public class SpyglassHudOverlay {
                     // graphics.blitSprite(net.minecraft.client.renderer.RenderType::guiTextured, bgText, x + 24, y, totalWidth - 16, totalHeight, argbColor);
                     // graphics.blitSprite(net.minecraft.client.renderer.RenderType::guiTextured, bgBird, spriteX, spriteY, 32, 32, argbColor);
                     // graphics.blit(net.minecraft.client.renderer.RenderType::guiTextured, texture, spriteX, spriteY - 4, 0.0F, 0.0F, 32, 32, 32, 32, argbColor);
-                    //?} else {
+                    //?} else if <=26.3 {
                     graphics.blitSprite(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, bgText, x + 24, y, totalWidth - 16, totalHeight, argbColor);
                     graphics.blitSprite(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, bgBird, spriteX, spriteY, 32, 32, argbColor);
                     graphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, texture, spriteX, spriteY - 4, 0.0F, 0.0F, 32, 32, 32, 32, argbColor);
+                    //?} else {
+                    // graphics.blitSprite(net.minecraft.client.gui.GuiPipeline.TEXTURED, bgText, x + 24, y, totalWidth - 16, totalHeight, argbColor);
+                    // graphics.blitSprite(net.minecraft.client.gui.GuiPipeline.TEXTURED, bgBird, spriteX, spriteY, 32, 32, argbColor);
+                    // graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, texture, spriteX, spriteY - 4, 0.0F, 0.0F, 32, 32, 32, 32, argbColor);
                     //?}
 
                     int shadowColor = (alphaInt << 24) | 0x3E3E3E;

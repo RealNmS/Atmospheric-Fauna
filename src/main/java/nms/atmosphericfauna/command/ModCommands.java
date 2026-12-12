@@ -17,7 +17,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.RandomSource;
@@ -93,6 +92,18 @@ public class ModCommands {
         return amount;
     }
 
+    private static java.util.concurrent.CompletableFuture<com.mojang.brigadier.suggestion.Suggestions> suggestBirds(
+            Iterable<String> candidates,
+            com.mojang.brigadier.suggestion.SuggestionsBuilder builder) {
+        String remaining = builder.getRemaining().toLowerCase(java.util.Locale.ROOT);
+        for (String candidate : candidates) {
+            if (candidate.toLowerCase(java.util.Locale.ROOT).startsWith(remaining)) {
+                builder.suggest(candidate);
+            }
+        }
+        return builder.buildFuture();
+    }
+
     public static void registerClientCommands() {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (screenToOpen != null) {
@@ -109,7 +120,7 @@ public class ModCommands {
     //? if <=1.21.11 {
     //      var spawnCommand = ClientCommandManager.literal("spawn")
     //              .then(ClientCommandManager.argument("bird", StringArgumentType.word())
-    //                      .suggests((context, builder) -> SharedSuggestionProvider.suggest(SpawnData.names(), builder))
+    //                      .suggests((context, builder) -> suggestBirds(SpawnData.names(), builder))
     //                      .then(ClientCommandManager.argument("amount", IntegerArgumentType.integer(1))
     //                              .executes(context -> {
     //                                  String birdName = StringArgumentType.getString(context, "bird");
@@ -229,7 +240,7 @@ public class ModCommands {
     //?} else {
         var spawnCommand = ClientCommands.literal("spawn")
                 .then(ClientCommands.argument("bird", StringArgumentType.word())
-                        .suggests((context, builder) -> SharedSuggestionProvider.suggest(SpawnData.names(), builder))
+                        .suggests((context, builder) -> suggestBirds(SpawnData.names(), builder))
                         .then(ClientCommands.argument("amount", IntegerArgumentType.integer(1))
                                 .executes(context -> {
                                     String birdName = StringArgumentType.getString(context, "bird");
