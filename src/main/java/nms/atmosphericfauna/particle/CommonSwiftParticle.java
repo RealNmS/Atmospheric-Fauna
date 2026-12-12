@@ -61,6 +61,8 @@ public class CommonSwiftParticle extends BaseBirdParticle {
         this.perchingChance = 0.0002;
         this.perchingTime = 200;
         this.perchingDistance = 15;
+        this.hoppingChance = 0.0;
+        this.hoppingStrength = 0.0;
 
         this.goalRadius = 60.0;
         this.goalDurationMin = 60;

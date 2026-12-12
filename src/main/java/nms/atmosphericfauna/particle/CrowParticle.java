@@ -61,6 +61,8 @@ public class CrowParticle extends BaseBirdParticle {
         this.perchingChance = 0.005;
         this.perchingTime = 600;
         this.perchingDistance = 10;
+        this.hoppingChance = 0.002;
+        this.hoppingStrength = 0.14;
 
         this.goalRadius = 50.0;
         this.goalDurationMin = 80;

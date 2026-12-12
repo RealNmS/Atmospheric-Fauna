@@ -118,6 +118,15 @@ public abstract class BaseBirdParticle extends BaseParticle {
     protected double perchingChance;
     protected int perchingTime;
     protected int perchingDistance;
+    protected double hoppingChance;
+    protected double hoppingStrength;
+    private int hoppingTick = 0;
+    private double hoppingVelocityY = 0.0;
+    private double hoppingGravity = 0.0;
+    private double hoppingVelocityX = 0.0;
+    private double hoppingVelocityZ = 0.0;
+    private double hoppingOffset = 0.0;
+    private int hoppingPeckCooldown = 0;
 
     protected double goalRadius;
     protected int goalDurationMin;
@@ -310,7 +319,8 @@ public abstract class BaseBirdParticle extends BaseParticle {
 
         // Update sprite animation
         if (state != State.DYING && this.baseSpriteName != null) {
-            if (state != State.PERCHED) {
+            boolean hopping = state == State.PERCHED && this.hoppingTick > 0;
+            if (state != State.PERCHED || hopping) {
                 int flapAdjustment = (int) (this.yd * 10);
                 int effectiveFlapSpeed = Math.max(1, this.wingFlapSpeed - flapAdjustment);
                 if ((this.age - this.wingFlapOffset) % effectiveFlapSpeed == 0) {
@@ -320,7 +330,7 @@ public abstract class BaseBirdParticle extends BaseParticle {
             }
 
             if ((this.age + this.tickOffset) % 3 == 0) {
-                this.animator.updateFacingDirection(state == State.PERCHED, this.x, this.z, this.cachedDirX,
+                this.animator.updateFacingDirection(state == State.PERCHED && !hopping, this.x, this.z, this.cachedDirX,
                         this.cachedDirZ);
             }
         }
@@ -664,6 +674,12 @@ public abstract class BaseBirdParticle extends BaseParticle {
             this.zd = (this.random.nextFloat() - 0.5f) * 0.08;
         }
 
+        this.hoppingTick = 0;
+        this.hoppingVelocityY = 0.0;
+        this.hoppingVelocityX = 0.0;
+        this.hoppingVelocityZ = 0.0;
+        this.hoppingOffset = 0.0;
+        this.hoppingPeckCooldown = 0;
         this.yd += 0.06 + this.random.nextFloat() * 0.06;
         this.perchTimer = 8 + this.random.nextInt(8);
         this.landingCooldown = 200 + this.perchedTimer + this.random.nextInt(400);
@@ -1624,11 +1640,60 @@ public abstract class BaseBirdParticle extends BaseParticle {
 
         this.perchedTimer++;
 
-        this.xd = 0;
-        this.zd = 0;
-        this.yd = 0;
+        if (this.hoppingPeckCooldown > 0) {
+            this.hoppingPeckCooldown--;
+        }
 
-        if (this.peckTimer > 0) {
+        if (this.hoppingTick == 0) {
+            this.xd = 0;
+            this.zd = 0;
+            this.yd = 0;
+        }
+
+        if (this.hoppingTick > 0) {
+            this.hoppingTick++;
+            double nextOffset = this.hoppingOffset + this.hoppingVelocityY;
+            this.hoppingVelocityY -= this.hoppingGravity;
+
+            if (nextOffset <= 0.0 && this.hoppingVelocityY < 0.0) {
+                nextOffset = 0.0;
+                this.hoppingTick = 0;
+            }
+
+            this.yd = nextOffset - this.hoppingOffset;
+            this.hoppingOffset = nextOffset;
+            this.xd = this.hoppingVelocityX;
+            this.zd = this.hoppingVelocityZ;
+            this.hoppingVelocityX *= 0.78;
+            this.hoppingVelocityZ *= 0.78;
+
+            if (this.hoppingTick == 0) {
+                this.hoppingVelocityY = 0.0;
+                this.hoppingVelocityX = 0.0;
+                this.hoppingVelocityZ = 0.0;
+                this.animator.updateSprite(1, true);
+            }
+        } else if (this.hoppingStrength > 0.0 && this.hoppingChance > 0.0
+                && this.random.nextDouble() < this.hoppingChance) {
+            this.hoppingTick = 1;
+            this.hoppingOffset = 0.0;
+            this.hoppingVelocityY = this.hoppingStrength;
+            this.hoppingGravity = Math.max(0.02, this.hoppingStrength * 0.28);
+            this.hoppingVelocityX = (this.random.nextDouble() - 0.5) * this.hoppingStrength * 0.7;
+            this.hoppingVelocityZ = (this.random.nextDouble() - 0.5) * this.hoppingStrength * 0.7;
+            this.peckTimer = 0;
+            this.hoppingPeckCooldown = 10 + this.random.nextInt(11);
+            this.animator.updateSprite(1, false);
+            this.yd = this.hoppingVelocityY;
+            this.hoppingOffset = this.yd;
+            this.hoppingVelocityY -= this.hoppingGravity;
+            this.xd = this.hoppingVelocityX;
+            this.zd = this.hoppingVelocityZ;
+        }
+
+        if (this.hoppingTick > 0 || this.hoppingPeckCooldown > 0) {
+            this.peckTimer = 0;
+        } else if (this.peckTimer > 0) {
             this.peckTimer--;
             if (this.peckTimer == 0) {
                 this.animator.updateSprite(1, true);
@@ -1644,7 +1709,7 @@ public abstract class BaseBirdParticle extends BaseParticle {
             return;
         }
 
-        if (perchTimer-- <= 0) {
+        if (this.hoppingTick == 0 && perchTimer-- <= 0) {
             if (this.threatX != null && this.threatZ != null) {
                 performTakeoff(this.threatX, this.threatZ);
                 this.threatX = null;
