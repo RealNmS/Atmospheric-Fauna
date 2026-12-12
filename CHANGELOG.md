@@ -1,1 +1,1 @@
-- nothing new
+- Reworked Crow textures (might still be edited in the future)
