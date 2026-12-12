@@ -61,8 +61,8 @@ public class NorthernCardinalParticle extends BaseBirdParticle {
         this.perchingChance = 0.008;
         this.perchingTime = 1200;
         this.perchingDistance = 8; 
-        this.hoppingChance = 0.01;
-        this.hoppingStrength = 0.12;
+        this.hoppingChance = 0.005;
+        this.hoppingStrength = 0.06;
 
         this.goalRadius = 30.0;
         this.goalDurationMin = 50;
