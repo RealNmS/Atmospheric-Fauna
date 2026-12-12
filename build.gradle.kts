@@ -5,8 +5,8 @@ plugins {
 }
 
 // DO NOT set group = ...!
-version = "${property("mod.version")}+${sc.current.version}"
-base.archivesName = property("mod.id") as String
+version = "${sc.properties["mod.version"]}+${sc.current.version}"
+base.archivesName = sc.properties["mod.id"]
 
 val requiredJava: JavaVersion = when {
     sc.current.parsed >= "26.1" -> JavaVersion.VERSION_25
@@ -59,18 +59,18 @@ dependencies {
     loomx.applyMojangMappings()
 
     // Fabric Loader
-    modImplementation("net.fabricmc:fabric-loader:${property("deps.fabric_loader")}")
+    modImplementation("net.fabricmc:fabric-loader:${sc.properties["deps.fabric_loader"]}")
 
     // Fabric API
-    modImplementation("net.fabricmc.fabric-api:fabric-api:${property("deps.fabric_api")}")
+    modImplementation("net.fabricmc.fabric-api:fabric-api:${sc.properties["deps.fabric_api"]}")
 
     // Mod Menu (Optional)
-    modCompileOnly("maven.modrinth:modmenu:${property("deps.modmenu")}")
-    modLocalRuntime("maven.modrinth:modmenu:${property("deps.modmenu")}")
+    modCompileOnly("maven.modrinth:modmenu:${sc.properties["deps.modmenu"]}")
+    modLocalRuntime("maven.modrinth:modmenu:${sc.properties["deps.modmenu"]}")
 
     // Cloth Config (Optional)
-    modCompileOnly("me.shedaniel.cloth:cloth-config-fabric:${property("deps.cloth_config")}")
-    modLocalRuntime("me.shedaniel.cloth:cloth-config-fabric:${property("deps.cloth_config")}")
+    modCompileOnly("me.shedaniel.cloth:cloth-config-fabric:${sc.properties["deps.cloth_config"]}")
+    modLocalRuntime("me.shedaniel.cloth:cloth-config-fabric:${sc.properties["deps.cloth_config"]}")
 
     // Dev Environment Testing Mods
     if (sc.current.version == "26.1") {
@@ -123,7 +123,7 @@ tasks {
             register("name", sc.properties["mod.name"])
             register("version", sc.properties["mod.version"])
             register("minecraft", sc.properties["mod.mc_compat"])
-            register("loader", Regex("\\d+\\.\\d+").find(sc.properties.get<String>("deps.fabric_loader"))!!.value)
+            register("loader", Regex("\\d+\\.\\d+").find(sc.properties["deps.fabric_loader"])!!.value)
         }
 
         filesMatching("fabric.mod.json") { expand(props) }
@@ -133,7 +133,7 @@ tasks {
     }
 
     withType<Jar> {
-        val name = project.property("mod.id")
+        val name = sc.properties["mod.id"]
         inputs.property("mod_id", name)
         from("../../LICENSE") { rename { "$it-$name" } }
     }
@@ -148,10 +148,10 @@ tasks {
         group = "build"
         description = "Builds mod jars and copies results to `build/libs/{mod version}/`"
 
-        inputs.property("version", project.property("mod.version"))
+        inputs.property("version", sc.properties["mod.version"])
         // loomx.mod(Sources)Jar returns the jar task for the applied loom variant
         from(loomx.modJar.flatMap { it.archiveFile }, loomx.modSourcesJar.flatMap { it.archiveFile })
-        into(rootProject.layout.buildDirectory.file("libs/${project.property("mod.version")}"))
+        into(rootProject.layout.buildDirectory.file("libs/${sc.properties["mod.version"]}"))
     }
 }
 
@@ -168,7 +168,7 @@ publishMods {
     modLoaders.add("fabric")
 
     displayName.set(releaseDisplayName)
-    version.set("${project.version}")
+    version.set("${sc.properties["mod.version"]}")
 
     modrinth {
         accessToken.set(providers.environmentVariable("MODRINTH_TOKEN"))
