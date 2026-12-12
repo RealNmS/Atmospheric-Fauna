@@ -6,3 +6,4 @@ Hello again! This update was still a work in progress, but it seems I won't have
   - Birds will occasionally hop on the ground when they are perching
   - Still work in progress, will be improved in the future
 - Updated Stonecutter, Loom and Gradle to the latest versions
+- Fixed mod version upload order (hopefully)
