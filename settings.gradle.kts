@@ -9,8 +9,8 @@ pluginManagement {
 }
 
 plugins {
-    // Check the latest version on https://stonecutter.kikugie.dev/blog/changes/0.9
-    id("dev.kikugie.stonecutter") version "0.10"
+    // Check the latest version on https://stonecutter.kikugie.dev/blog/changes/0.10
+    id("dev.kikugie.stonecutter") version "0.10.1"
 
     // Used for cross-compat for 26.1+ and older versions (https://codeberg.org/KikuGie/loom-back-compat)
     id("dev.kikugie.loom-back-compat") version "0.4.3"
